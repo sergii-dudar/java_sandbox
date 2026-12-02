@@ -26,6 +26,22 @@
 > **Quick check:** *is* + describing word → **adjective**: *it **is idempotent***, not ~~*it is idempotency*~~.
 > Adjective before a noun: ***eventual** consistency*. Adverb with a verb: *it **eventually** becomes consistent*.
 
+### The verb *be*: the most important verb
+
+*am / is / are / was / were / been / being* are all forms of **one verb: be**.
+
+```
+[ noun / pronoun ]  +  be  +  [ adjective | a/the + noun | verb-ing | verb form 3 ]
+ Idempotency          is      important                      ← adjective
+ Kafka                is      a message broker               ← noun
+ The service          is      running                        ← -ing (Continuous)
+ The API              was     deprecated                     ← form 3 (passive)
+```
+
+- **Before** *be* → the subject → a **noun** or a pronoun.
+- **After** *be* → usually an **adjective** (or *a / the* + noun).
+- **Between** a helper verb and the main verb → an **adverb**: *will **eventually** have*, *can **also** use*.
+
 ---
 
 ## 2. Word order: the main rule
@@ -71,6 +87,8 @@ In Ukrainian you can say *"X — це Y"*. In English, there is **one subject** 
 | nothing | plurals / uncountable things in general | Microservices are complex. · Data is important. |
 
 > A singular countable noun almost **never** stands alone: ~~*I'm realist*~~ → *I'm **a** realist*.
+>
+> But **no article** before numbers, *some*, *any*, *my*, *our*: *ten requests*, *some impact* (not ~~*the ten requests*~~, ~~*a some impact*~~).
 
 ## 7. Questions and negatives
 
@@ -100,6 +118,8 @@ Negative: subject + **don't / doesn't / didn't** + base verb.
 | *much* + uncountable, *many* + countable | **much** data · **many** retries | much retries |
 | *the same* always has **the** | **the same** payment | same payment |
 | *be* + *worth* | it **is worth** the price | it worth the price |
+| *be* + *sure* | I'**m not sure** | I don't sure |
+| fixed prepositions | impact **on** · depend **on** · responsible **for** · interested **in** | impact to |
 
 ---
 

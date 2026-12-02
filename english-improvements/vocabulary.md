@@ -13,12 +13,24 @@
 
 | Batch | Topic | Started | Introduced | At 7d+ | Known | Status |
 |---|---|---|---|---|---|---|
-| [01](vocabulary/batch-01.md) | System design basics + reading words | 2026-11-17 | 15 / 50 | 0 | 0 | 🟢 active |
+| [01](vocabulary/batch-01.md) | System design basics + reading words | 2026-11-17 | 22 / 50 | 0 | 0 | 🟢 active |
 
 ## Inbox (for the next batch)
 
 | Word / phrase | Where you saw it | Added |
 |---|---|---|
+| overlooked | Lesson 2 reading: "the most overlooked step" | 2026-12-02 |
+| (jump) straight (into) | Lesson 2: "jump straight into boxes and arrows" | 2026-12-02 |
+| yet (= but) | Lesson 2: "Yet the most expensive mistakes…" | 2026-12-02 |
+| to write down | Lesson 2: "Nobody writes down that…" | 2026-12-02 |
+| to negotiate | Lesson 2: "limits you cannot negotiate" | 2026-12-02 |
+| obstacle | Lesson 2: "not obstacles to work around" | 2026-12-02 |
+| to rest on | Lesson 2: "every design rests on assumptions" | 2026-12-02 |
+| to state | Lesson 2: "those that nobody has stated" | 2026-12-02 |
+| to challenge | Lesson 2: "stakeholders can challenge them" | 2026-12-02 |
+| order of magnitude | Lesson 2: "the right order of magnitude" | 2026-12-02 |
+| scope creep | Lesson 2: "Scope creep… has killed more projects" | 2026-12-02 |
+| under the hood | Lesson 2 answer (you wrote "under the cover") | 2026-12-02 |
 
 ## Known words
 

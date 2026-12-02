@@ -26,7 +26,7 @@ Intervals: 1d → 3d → 7d → 21d → Known. You forget a word → back to 1d.
 | 10 | throughput | how much work a system does per unit of time | пропускна здатність | The service has a **throughput** of 2,000 payments per second. | 11-30 | 12-04 | 3d |
 | 11 | latency | the time between a request and its response | затримка | p99 **latency** went up after the release. | 11-30 | 12-04 | 3d |
 | 12 | to decouple | to make two parts depend on each other less | розв'язати, зменшити зв'язаність | Kafka **decouples** the producer from the consumer. | 11-30 | 12-04 | 3d |
-| 13 | idempotent | gives the same result if you repeat it many times | ідемпотентний | The payment endpoint must be **idempotent**, so retries are safe. | 11-30 | 12-02 | 1d |
+| 13 | idempotent | gives the same result if you repeat it many times | ідемпотентний | The payment endpoint must be **idempotent**, so retries are safe. | 11-30 | 12-05 | 3d |
 | 14 | redundancy | extra copies that exist in case one fails | надлишковість, резервування | We run three replicas for **redundancy**. | 11-30 | 12-04 | 3d |
 | 15 | to deprecate | to mark something as old, so people stop using it | позначити як застарілий | The v1 API is **deprecated** and will be removed in June. | 11-30 | 12-04 | 3d |
 
@@ -34,13 +34,13 @@ Intervals: 1d → 3d → 7d → 21d → Known. You forget a word → back to 1d.
 
 | # | Word / phrase | Meaning (simple English) | Українською | Example | Intro | Next review | Interval |
 |---|---|---|---|---|---|---|---|
-| 16 | constraint | a limit you must work within | обмеження | Our main **constraint** is the 200 ms response time. | 12-02 | new | – |
-| 17 | requirement | something the system must do or have | вимога | Audit logging is a non-functional **requirement**. | 12-02 | new | – |
-| 18 | assumption | something you believe is true without proof | припущення | We made the **assumption** that traffic will double next year. | 12-02 | new | – |
-| 19 | stakeholder | a person or group affected by the project | зацікавлена сторона | We need sign-off from all **stakeholders**. | 12-02 | new | – |
-| 20 | to clarify | to make something clearer, usually by asking | уточнити, прояснити | Can you **clarify** what "real-time" means here? | 12-02 | new | – |
-| 21 | scope | what is included in the work, and what is not | обсяг, межі (робіт) | Reporting is out of **scope** for this release. | 12-02 | new | – |
-| 22 | to estimate | to guess the size, time or cost of something | оцінити | We **estimate** the migration at three sprints. | 12-02 | new | – |
+| 16 | constraint | a limit you must work within | обмеження | Our main **constraint** is the 200 ms response time. | 12-02 | 12-03 | 1d |
+| 17 | requirement | something the system must do or have | вимога | Audit logging is a non-functional **requirement**. | 12-02 | 12-03 | 1d |
+| 18 | assumption | something you believe is true without proof | припущення | We made the **assumption** that traffic will double next year. | 12-02 | 12-03 | 1d |
+| 19 | stakeholder | a person or group affected by the project | зацікавлена сторона | We need sign-off from all **stakeholders**. | 12-02 | 12-03 | 1d |
+| 20 | to clarify | to make something clearer, usually by asking | уточнити, прояснити | Can you **clarify** what "real-time" means here? | 12-02 | 12-03 | 1d |
+| 21 | scope | what is included in the work, and what is not | обсяг, межі (робіт) | Reporting is out of **scope** for this release. | 12-02 | 12-03 | 1d |
+| 22 | to estimate | to guess the size, time or cost of something | оцінити | We **estimate** the migration at three sprints. | 12-02 | 12-03 | 1d |
 
 ## Day 4: reliability
 
