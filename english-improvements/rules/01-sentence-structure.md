@@ -42,6 +42,102 @@
 - **After** *be* → usually an **adjective** (or *a / the* + noun).
 - **Between** a helper verb and the main verb → an **adverb**: *will **eventually** have*, *can **also** use*.
 
+### All parts in one sentence
+
+```
+The    new   payment   service   usually     processes   requests   very     quickly.
+art.   adj.  noun→adj  NOUN      adv.(freq)  VERB        NOUN       adv.     adv.
+```
+
+---
+
+### 1a. Noun: a thing, a person, an idea
+
+**Where it goes:**
+
+| Position | Example |
+|---|---|
+| subject, **before** the verb | **The service** sends events. |
+| object, **after** the verb | The service sends **events**. |
+| **after** a preposition | We send it **to the bank**. |
+
+**Formula:**
+
+```
+(article)  +  (adjective)  +  (noun used as adjective)  +  NOUN
+ a             unique          payment                     ID
+ the           core            banking                     system
+```
+
+- **The main noun is always last.** The words before it describe it: *payment **ID*** is a kind of ID. *ID payment* would be a kind of payment.
+- A noun used as an adjective does **not** take *-s*: *a **payment** service*, not ~~*a payments service*~~ (some product names break this rule).
+- Countable nouns (*a request → requests*) can be counted. Uncountable nouns (*data, information, time, traffic*) have no *a* and no *-s*.
+
+### 1b. Verb: an action or a state
+
+**Formula:**
+
+```
+SUBJECT  +  (helper)  +  VERB  +  (object)
+It                       sends    a request.
+It          does not     send     a request.
+It          must         be       idempotent.
+We          will         deploy   it.
+```
+
+- Every sentence needs **one main verb**. 📘 `§4`
+- After **modal verbs** (*can, must, should, will, may*) use the **base form, without *to***: *can **process***, not ~~*can to process*~~.
+- After *want / need / plan / try* use **to + base form**: *need **to improve***.
+
+### 1c. Adjective: describes a noun
+
+An adjective describes a **noun** or a pronoun. It answers *what kind?* or *which?*
+
+⚠️ **In English, an adjective usually goes BEFORE the noun, not after it.**
+
+| Position | Formula | Example |
+|---|---|---|
+| ① **before** the noun (most common) | adj. + **noun** | a **fast** database · an **idempotent** endpoint |
+| ② **after** *be* and similar verbs | noun + **be / become / seem / stay / get** + adj. | The database **is fast**. · It **became slow**. · It **seems stable**. |
+
+- An adjective **never** takes *-s*: *fast service**s***, not ~~*fasts services*~~.
+- Several adjectives: general → specific → noun-adjective → **noun**: *a **reliable distributed payment** system*.
+- Comparison:
+
+| Short words (1 syllable) | Long words (2+ syllables) |
+|---|---|
+| fast → fast**er** → the fast**est** | reliable → **more** reliable → the **most** reliable |
+| *Redis is fast**er than** Postgres.* | *This design is **more reliable than** the old one.* |
+
+Irregular: good → **better** → the **best** · bad → **worse** → the **worst**.
+
+### 1d. Adverb: describes a verb, an adjective or a whole sentence
+
+An adverb answers *how? how often? when? how much?*
+
+**Form:** usually adjective + **-ly**: *quick → quick**ly***, *eventual → eventual**ly***.
+Irregular: *good → **well*** · *fast → **fast*** · *hard → **hard*** · *late → **late***.
+
+**Where it goes depends on what it describes:**
+
+| It describes… | Position | Example |
+|---|---|---|
+| ① a **verb** (*how?*) | **after** the verb + object | The service responds **quickly**. · Write it **carefully**. |
+| ② an **adjective** (*how much?*) | **before** the adjective | **very** fast · **fully** idempotent · **eventually** consistent |
+| ③ **frequency** (*always, usually, often, never, also, just, already*) | **before** the main verb, but **after** *be* | I **always** proofread. · It is **always** fast. · It will **eventually** have… |
+| ④ the **whole sentence** | at the **start**, followed by a comma | **Eventually**, the data becomes consistent. · **However**, … |
+
+- ⚠️ Never put an adverb between a verb and its object: *write **it** carefully*, not ~~*write carefully it*~~.
+- ⚠️ After an action verb, use the adverb, not the adjective: *it works **perfectly***, not ~~*it works perfect*~~. *I write **well***, not ~~*I write good*~~.
+
+### 1e. Adjective or adverb? A 3-second test
+
+```
+Does the word describe a THING (noun)?             → adjective   (a slow query)
+Does it describe an ACTION, or an adjective?       → adverb      (it runs slowly, very slow)
+Does it come right after is / are / was / become?  → adjective   (it is slow)
+```
+
 ---
 
 ## 2. Word order: the main rule

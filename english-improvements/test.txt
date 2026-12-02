@@ -1,0 +1,7 @@
+2. Kafka doesn't guarantee exactly-once delivery, so (idempotent / idempotency) is important for consumers.
+
+3. The replicas will (eventual / eventually) have the same data.
+
+4. This service is not (scalable / scalability), because it keeps state in memory.
+5. Strong (consistent / consistency) is expensive in distributed systems.
+

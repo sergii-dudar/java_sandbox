@@ -15,9 +15,9 @@ How to use: before you send a message, check it against the **Top 5** list.
 
 | # | Pattern | Wrong | Correct | Count | First seen | Status |
 |---|---|---|---|---|---|---|
-| 1 | No capital letter at sentence start / for languages | yes, add it · ukrainian, english · to be honest · is so · it's really great | Yes, add it · Ukrainian, English · Kafka · To be honest · If so · It's really great | 11 | 2026-11-17 | 🔴 |
-| 2 | Articles: missing or extra (a/the) | I'm realist · become software lead · the ten requests · a some impact · a one hundred | I'm **a** realist · become **a** software lead · **the** customer · **the** same payment · **a** fast database · ten requests · some impact · one hundred (no article before numbers or *some*) | 13 | 2026-11-17 | 🔴 |
-| 3 | Spelling: double letters | gramar, scills, prefferably, technicall, preffer, habbit, sentances, nout, canses · overal, onipion · athere, meand, acjection, consistentcy · alreade | grammar, skills, preferably, technical, prefer, habit, sentences, noun, cases · overall, opinion · there, means, adjective, consistency · already | 10 | 2026-11-17 | 🔴 |
+| 1 | No capital letter at sentence start / for languages | yes, add it · ukrainian, english · to be honest · is so · it's really great · can we add | Yes, add it · Ukrainian, English · Kafka · To be honest · If so · It's really great · Can we add | 12 | 2026-11-17 | 🔴 |
+| 2 | Articles: missing or extra (a/the) | I'm realist · become software lead · the ten requests · a some impact · a one hundred · describe verb · related to noun | I'm **a** realist · become **a** software lead · **the** customer · **the** same payment · **a** fast database · ten requests · some impact · one hundred (no article before numbers or *some*) · describes **a** verb · related to **a** noun | 14 | 2026-11-17 | 🔴 |
+| 3 | Spelling: double letters | gramar, scills, prefferably, technicall, preffer, habbit, sentances, nout, canses · overal, onipion · athere, meand, acjection, consistentcy · alreade · deper, comed | grammar, skills, preferably, technical, prefer, habit, sentences, noun, cases · overall, opinion · there, means, adjective, consistency · already · deeper, comes | 11 | 2026-11-17 | 🔴 |
 | 4 | Wrong past participle | what I have wrote | what I have **written** | 1 | 2026-11-17 | 🟡 |
 | 5 | Present Continuous for habits | Most of the time, I'm writing… | Most of the time, I **write**… · The service **uses** (not *is using*) | 2 | 2026-11-17 | 🟡 |
 | 6 | Future after *when* / *if* | when I will prefer | when I prefer | 2 | 2026-11-17 | 🔴 |
@@ -39,7 +39,7 @@ How to use: before you send a message, check it against the **Top 5** list.
 | 22 | Similar words | more **that** once · more that they can handle | more **than** once (*than* compares, *that* points) · more **than** they can handle | 2 | 2026-12-01 | 🔴 |
 | 23 | Missing subject (sentence starts with a preposition) | In the core bank system can process… | **The bank's core system** can process… | 1 | 2026-12-02 | 🟡 |
 | 24 | Active instead of passive | requirements do not declaring explicitly | requirements **are not stated** explicitly | 1 | 2026-12-02 | 🟡 |
-| 25 | *he / she / it* + -s | it have | it **has** | 1 | 2026-12-02 | 🟡 |
+| 25 | *he / she / it* + -s | it have · adverb… always describe | it **has** · an adverb always **describes** | 2 | 2026-12-02 | 🟡 |
 | 26 | Past Simple with *already / just / yet* | you already added it · you already did it | you **have already added** it · you'**ve already done** it (📘 Tenses §1) | 2 | 2026-12-02 | 🟡 |
 
 Legend: 🔴 frequent · 🟡 seen once or twice · ✅ fixed (not seen in the last 2 weeks)
