@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English lessons</title>
+<meta name="claude:search" content="An English practice form that shows one lesson step at a time: gap fills, a reading text, questions or a short writing task, with an answer field for each item. The learner types the answers and sends them with one button. It looks like a medicine box label, with a green header, a pink note block and black text on white. Also called a quiz, worksheet or homework form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef5f1);--mute:light-dark(#4a4a4a,#a9bdb3);--em:#00a86b;--pink:light-dark(#ffd6e0,#3b1d27);--line:light-dark(#0b0b0b,#cfe3d8);--field:light-dark(#fff,#0a2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{background:var(--em);color:#04140d}
+header .wrap{padding-block:28px 22px}
+.kicker{font-weight:600;font-size:15px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;margin:4px 0 18px}
+.bar{display:flex;gap:6px}
+.bar i{flex:1;height:10px;border:2px solid #04140d}
+.bar i.on{background:#04140d}
+.note{background:var(--pink)}
+.note .wrap{padding-block:16px;font-size:17px}
+main .wrap{padding-block:20px 40px}
+article{font-size:17px;max-width:68ch;margin:0 0 28px}
+article h2,section h2{font-size:24px;line-height:1.15;font-weight:800;margin:28px 0 6px}
+.hint{color:var(--mute);margin:0 0 10px}
+.item{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:4px 6px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--line) 25%,transparent)}
+.num{font-weight:800;padding-top:1px}
+.prompt{display:block;margin:0 0 8px}
+input,textarea{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:0;padding:10px 12px;min-height:44px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--em);outline-offset:1px}
+.empty{padding:32px 0;font-size:18px}
+.send{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line)}
+.send .wrap{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;padding-block:12px}
+button{font:inherit;font-weight:800;font-size:17px;background:var(--em);color:#04140d;border:2px solid #04140d;border-radius:0;padding:10px 22px;min-height:48px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#status{margin:0;font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="kicker" id="lesson">English lessons</div><h1 id="title">Loading the lesson…</h1><div class="bar" id="bar"></div></div></header>
+<div class="note" id="note" hidden><div class="wrap" id="intro"></div></div>
+<form id="form" autocomplete="off" novalidate>
+<main><div class="wrap" id="body"><p class="empty">Loading…</p></div></main>
+<div class="send"><div class="wrap"><button type="submit" id="btn" disabled>Send answers</button><p id="status" role="status"></p></div></div>
+</form>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
+const hot=window.claude?.hot;
+let db=null,step=null,vals={},hotState=null;
+const status=t=>{$('status').textContent=t};
+const hhmm=iso=>new Date(iso).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+const saveDraft=()=>{try{localStorage.setItem('draft:'+step.stepId,JSON.stringify(vals))}catch(e){}};
+const readDraft=id=>{try{return JSON.parse(localStorage.getItem('draft:'+id)||'null')}catch(e){return null}};
+const dropDraft=id=>{try{localStorage.removeItem('draft:'+id)}catch(e){}};
+hot?.snapshot?.(()=>({stepId:step?.stepId||null,vals}));
+
+const field=it=>{
+  const a=`id="f-${esc(it.id)}" data-k="${esc(it.id)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"`;
+  const v=esc(vals[it.id]||'');
+  return it.kind==='long'?`<textarea ${a} rows="4">${v}</textarea>`:`<input type="text" ${a} value="${v}">`;
+};
+const render=()=>{
+  $('lesson').textContent=step.lesson||'English lessons';
+  $('title').textContent=`${step.title||'Step'} ${step.n||1}/${step.total||1}`;
+  $('bar').innerHTML=Array.from({length:step.total||0},(_,i)=>`<i class="${i<step.n?'on':''}"></i>`).join('');
+  $('note').hidden=!step.intro;
+  $('intro').innerHTML=fmt(step.intro);
+  const t=step.text;
+  const text=t?`<article>${t.title?`<h2>${fmt(t.title)}</h2>`:''}${(t.paragraphs||[]).map(p=>`<p>${fmt(p)}</p>`).join('')}</article>`:'';
+  const groups=(step.groups||[]).map(g=>`<section>${g.heading?`<h2>${fmt(g.heading)}</h2>`:''}${g.note?`<p class="hint">${fmt(g.note)}</p>`:''}${(g.items||[]).map(it=>`<div class="item"><span class="num">${esc(it.label)}</span><div><label class="prompt" for="f-${esc(it.id)}">${fmt(it.prompt)}</label>${field(it)}</div></div>`).join('')}</section>`).join('');
+  $('body').innerHTML=text+groups;
+  $('btn').disabled=false;
+};
+const loadSent=async id=>{
+  try{
+    const s=await db.doc('answers/'+id).get();
+    if(!step||step.stepId!==id)return;
+    if(s.exists){
+      const d=s.data();
+      if(!Object.values(vals).some(Boolean)){vals={...(d.answers||{})};render()}
+      status(`Sent at ${hhmm(d.submittedAt)}. You can change the answers and send them again.`);
+    }
+  }catch(e){}
+};
+
+document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k||!step)return;vals[k]=e.target.value;saveDraft()});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;
+  e.preventDefault();
+  const f=[...document.querySelectorAll('#body input,#body textarea')];
+  (f[f.indexOf(e.target)+1]||$('btn')).focus();
+});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!db||!step)return;
+  $('btn').disabled=true;
+  status('Sending…');
+  const at=new Date().toISOString();
+  try{
+    await db.doc('answers/'+step.stepId).set({stepId:step.stepId,lesson:step.lesson||'',title:step.title||'',answers:{...vals},submittedAt:at});
+    dropDraft(step.stepId);
+    status(`Sent at ${hhmm(at)}. Go back to Claude Code and write: done`);
+  }catch(err){status(`Not sent: ${err?.message||err}. Try again.`)}
+  $('btn').disabled=false;
+});
+
+const start=async d=>{
+  hotState=d&&d.stepId?d:null;
+  const timer=setTimeout(()=>{if(!step){$('title').textContent='The lesson did not load';status('Make sure that you are signed in to claude.ai, then reload the page.')}},10000);
+  db=await window.claude?.use?.('db');
+  if(!db){
+    clearTimeout(timer);
+    $('title').textContent='Sign in to see the lesson';
+    $('body').innerHTML='<p class="empty">This page keeps your answers in your claude.ai account. Open it while you are signed in.</p>';
+    return;
+  }
+  db.doc('lesson/current').onSnapshot(snap=>{
+    if(!snap.exists){
+      if(!snap.metadata?.fromCache){clearTimeout(timer);$('title').textContent='No lesson yet';$('body').innerHTML='<p class="empty">In Claude Code, write: start lesson.</p>'}
+      return;
+    }
+    clearTimeout(timer);
+    const s=snap.data();
+    const isNew=!step||s.stepId!==step.stepId;
+    if(!isNew&&s.updatedAt===step.updatedAt)return;
+    step=s;
+    if(isNew){
+      vals=(hotState&&hotState.stepId===s.stepId?{...hotState.vals}:null)||readDraft(s.stepId)||{};
+      hotState=null;
+      status('');
+    }
+    render();
+    if(isNew)loadSent(s.stepId);
+  },err=>{clearTimeout(timer);status(`Error: ${err?.message||err}`)});
+};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
