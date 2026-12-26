@@ -216,6 +216,7 @@ Negative: subject + **don't / doesn't / didn't** + base verb.
 | *be* + *worth* | it **is worth** the price | it worth the price |
 | *be* + *sure* | I'**m not sure** | I don't sure |
 | fixed prepositions | impact **on** · depend **on** · responsible **for** · interested **in** | impact to |
+| *another* (= *an* + *other*) + **singular**; *other* + plural | **another file** · **other files** | another files |
 
 ---
 
