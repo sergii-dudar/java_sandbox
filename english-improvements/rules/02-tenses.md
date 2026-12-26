@@ -60,6 +60,8 @@ Every verb has 3 forms. Most verbs add **-ed**. Irregular verbs have to be memor
 - *I **write** without rereading.* → this is a **habit** (Simple).
 - *I'**m writing** a message.* → this is happening **now** (Continuous).
 
+📖 The full explanation, with a quick test, state verbs and your typical mistakes: [Present Simple vs Present Continuous](03-present-simple-vs-continuous.md).
+
 ## 5. Passive voice (very common in tech docs)
 
 **be** (in any tense) + **form 3**. Use it when the action matters more than who did it.
