@@ -37,6 +37,8 @@ button{font:inherit;font-weight:800;font-size:17px;background:var(--em);color:#0
 button:disabled{opacity:.55;cursor:default}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #status{margin:0;font-weight:600}
+button.say{font-size:16px;font-weight:400;background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--line) 45%,transparent);padding:0 6px;min-height:34px;min-width:36px;margin-left:4px;vertical-align:middle}
+button.say:hover{background:color-mix(in srgb,var(--em) 20%,transparent)}
 </style>
 <script src="current-step.js" charset="utf-8"></script>
 </head>
@@ -54,7 +56,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
+// [[word]] shows the word in bold with two buttons: 🔊 plays it, 🐢 plays it slowly.
+const sayBtns=w=>`<strong>${w}</strong><button type="button" class="say" data-say="${w}" aria-label="Listen: ${w}">🔊</button><button type="button" class="say" data-say="${w}" data-slow="1" aria-label="Listen slowly: ${w}">🐢</button>`;
+const fmt=s=>esc(s).replace(/\[\[(.+?)\]\]/g,(_,w)=>sayBtns(w)).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
 let step=null,vals={};
 const status=t=>{$('status').textContent=t};
 const saveDraft=()=>{try{localStorage.setItem('draft:'+step.stepId,JSON.stringify(vals))}catch(e){}};
@@ -87,6 +91,26 @@ const answersText=()=>{
   return lines.join('\n');
 };
 
+// The browser's built-in voice: prefer a good US English voice, else any English voice.
+const voice=()=>{
+  const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+  const pref=['Google US English','Samantha','Ava','Alex','Microsoft Aria'];
+  return pref.map(n=>vs.find(v=>v.name.startsWith(n))).find(Boolean)||vs.find(v=>/^en[-_]US/i.test(v.lang))||vs[0]||null;
+};
+const say=(text,slow)=>{
+  if(!('speechSynthesis' in window)){status('This browser has no built-in voice.');return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=slow?0.6:0.95;
+  const v=voice();if(v)u.voice=v;
+  speechSynthesis.speak(u);
+};
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+document.addEventListener('click',e=>{
+  const b=e.target.closest?.('button.say');if(!b)return;
+  e.preventDefault();
+  say(b.dataset.say,b.dataset.slow==='1');
+});
 document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k||!step)return;vals[k]=e.target.value;saveDraft()});
 document.addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;
